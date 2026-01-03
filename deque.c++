@@ -1,4 +1,10 @@
+// sequence containers are vectors, lists and deques
+// sequence containers mean they store elements in a linear arrangement
+// Deque is a double-ended queue that allows insertion and deletion from both ends
+// Deques provide fast random access to elements using indices, similar to vectors
 #include <iostream>
+#include <vector>
+#include <list>
 #include <deque>
 using namespace std;
 int main(){
@@ -24,32 +30,28 @@ int main(){
         cout<< val << " "; 
     }
     cout << endl;
+    list<int> l = {10,20,30};
+   // cout << l[1] << endl; // This will cause a compilation error as list does not support operator[]
+    cout<< d2[1] << endl; // Accessing second element in deque using operator[] 
+   // pairs are utility library that provides a way to store two heterogeneous objects as a single unit
+   pair<string, int> p = {"Navya",5};
+   cout << "First element of pair: " << p.first << endl;
+   cout << "Second element of pair: " << p.second << endl;
+   pair<int, pair<char, float>> p2 = {1, {'A', 3.14f}};
+    cout << "First element of nested pair: " << p2.first << endl;
+    cout << "Second element of nested pair - first part: " << p2.second.first << endl;
+    cout << "Second element of nested pair - second part: " << p2.second.second << endl;
+    vector<pair<int, string>> vec = {{1, "one"}, {2, "two"}, {3, "three"}};
+    vec.push_back({4, "four"}); // adding element to the end
+    vec.emplace_back(5, "five"); // more efficient way to add element to the end
 
-    //size, erase, clear, begin, end, rbegin, rend, insert, front, back
-    cout<<"Size of d2: "<<d2.size()<<endl;
-    d2.erase(d2.begin() + 1, d2.end() - 1); //erasing elements from index 1 to size-2
-    cout<<"Elements of d2 after erasing: ";
-    for(int val: d2) {
-        cout<< val << " "; 
+    cout << "Elements in vector of pairs: " << endl;
+    for(pair<int, string> e : vec) {
+        cout << e.first << " : " << e.second << endl;
     }
-    cout << endl;
-
-    d2.clear(); //clears all elements
-    cout<<"Size of d2 after clearing: "<<d2.size()<<endl;
-    cout<<"Is d2 empty? "<<(d2.empty() ? "Yes" : "No")<<endl;
-
-    deque<int>::iterator it;
-    d2.push_back(100);
-    d2.push_back(200);
-    d2.push_back(300);
-    it = d2.begin();
-    ++it; //pointing to second element
-    d2.insert(it,150); //inserting 150 before second element
-    cout<<"Elements of d2 after insertion: ";
-    for(int val: d2) {
-        cout<< val << " "; 
+    cout << "Elements in vector of pairs using auto: " << endl;
+    for(auto e : vec) {
+        cout << e.first << " : " << e.second << endl;
     }
-    cout << endl;
-
     return 0;
 }

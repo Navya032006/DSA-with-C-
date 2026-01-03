@@ -29,29 +29,6 @@ int main(){
         cout<< val << " "; 
     }
     cout << endl;
-    //size, erase,clear, begin,end,rbegin,rend,insert,front,back
-    cout<<"size of l2: "<<l2.size()<<endl;
-    l2.erase(++l2.begin(), --l2.end()); //erasing elements from index 1 to size-2
-    cout<<"elements of l2 after erasing: ";
-    for(int val: l2) {
-        cout<< val << " "; 
-    }
-    cout << endl;
-    l2.clear(); //clears all elements
-    cout<<"size of l2 after clearing: "<<l2.size()<<endl;
-    cout<<"is l2 empty? "<<(l2.empty() ? "Yes" : "No")<<endl;
-    list<int>::iterator it;
-    l2.push_back(100);
-    l2.push_back(200);
-    l2.push_back(300);
-    it = l2.begin();
-    ++it; //pointing to second element
-    l2.insert(it,150); //inserting 150 before second element
-    cout<<"elements of l2 after insertion: ";
-    for(int val: l2) {
-        cout<< val << " "; 
-    }
-    cout << endl;
     
     return 0;
 }
